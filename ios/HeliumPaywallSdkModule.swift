@@ -1,5 +1,4 @@
 import ExpoModulesCore
-import Helium
 import SwiftUI
 
 // Define purchase error enum

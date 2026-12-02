@@ -1,5 +1,4 @@
 import ExpoModulesCore
-import Helium
 import React
 import SwiftUI
 
