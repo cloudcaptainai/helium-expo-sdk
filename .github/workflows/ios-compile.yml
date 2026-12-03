@@ -1,0 +1,59 @@
+name: iOS Simulator Compile
+
+on:
+  pull_request:
+    paths:
+      - 'ios/**'
+      - '*.podspec'
+      - '.github/workflows/ios-compile.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  ios-compile:
+    runs-on: warp-macos-26-arm64-6x
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: example/package-lock.json
+
+      - name: Install example dependencies
+        working-directory: example
+        run: npm ci
+
+      - name: Generate iOS project
+        working-directory: example
+        run: npx expo prebuild --platform ios --no-install
+
+      - name: Install CocoaPods if missing
+        run: command -v pod >/dev/null || sudo gem install cocoapods
+
+      - name: Install example pods
+        working-directory: example/ios
+        run: |
+          pod install
+          grep -q '^  - HeliumPaywallSdk (' Podfile.lock
+        env:
+          LANG: en_US.UTF-8
+
+      - name: Compile example for iOS Simulator
+        working-directory: example/ios
+        env:
+          SKIP_BUNDLING: '1'
+        run: |
+          shopt -s nullglob
+          workspaces=(*.xcworkspace)
+          if [[ ${#workspaces[@]} -ne 1 ]]; then
+            echo "::error::Expected one generated Expo example workspace"
+            exit 1
+          fi
+          workspace="${workspaces[0]}"
+          xcodebuild -workspace "$workspace" -scheme "${workspace%.xcworkspace}" \
+            -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build
