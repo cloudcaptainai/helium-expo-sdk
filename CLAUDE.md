@@ -23,7 +23,6 @@ Relevant files for bridge changes:
 
 ## Packages
 
-- `packages/stripe/` — Helium Stripe integration
 - `packages/revenuecat/` — RevenueCat integration
 
 ## Commands
