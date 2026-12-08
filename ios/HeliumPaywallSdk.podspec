@@ -10,16 +10,12 @@ Pod::Spec.new do |s|
   s.license        = package['license']
   s.author         = package['author']
   s.homepage       = package['homepage']
-  s.platforms      = {
-    :ios => '15.1',
-    :tvos => '15.1'
-  }
+  s.platforms      = { :ios => '15.1' }
   s.swift_version  = '5.7'
   s.source         = { git: 'https://github.com/cloudcaptainai/helium-expo-sdk' }
   s.static_framework = true
 
   s.dependency 'ExpoModulesCore'
-  s.dependency 'Helium', '4.16.0'
 
   # Swift/Objective-C compatibility
   s.pod_target_xcconfig = {
@@ -27,4 +23,7 @@ Pod::Spec.new do |s|
   }
 
   s.source_files = "**/*.{h,m,mm,swift,hpp,cpp}"
+  s.resource_bundles = {
+    'Helium' => ['Helium/Resources/**/*']
+  }
 end
