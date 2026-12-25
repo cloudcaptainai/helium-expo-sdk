@@ -513,6 +513,40 @@ class HeliumPaywallSdkModule : Module() {
       Helium.identity.userId
     }
 
+    Function("getDiagnosticInfo") { ->
+      try {
+        val info = Helium.getDiagnosticInfo()
+        mapOf(
+          "userId" to info.userId,
+          "heliumPersistentId" to info.heliumPersistentId,
+          "heliumSessionId" to info.heliumSessionId,
+          "heliumInitializeId" to info.heliumInitializeId,
+          "appAccountToken" to info.appAccountToken,
+          "revenueCatAppUserId" to info.revenueCatAppUserId,
+          "thirdPartyAnalyticsAnonymousId" to info.thirdPartyAnalyticsAnonymousId,
+          "paddleCustomerId" to info.paddleCustomerId,
+          "stripeCustomerId" to info.stripeCustomerId,
+          "organizationId" to info.organizationId,
+          "fetchedConfigId" to info.fetchedConfigId,
+          "configStatus" to info.configStatus,
+          "configGeneratedAt" to info.configGeneratedAt,
+          "sdk" to info.sdk,
+          "sdkVersion" to info.sdkVersion,
+          "wrapperSdk" to info.wrapperSdk,
+          "wrapperSdkVersion" to info.wrapperSdkVersion,
+          "appBundleId" to info.appBundleId,
+          "appVersion" to info.appVersion,
+          "appBuild" to info.appBuild,
+          "environment" to info.environment,
+          "generatedAt" to info.generatedAt,
+          "report" to info.report
+        )
+      } catch (e: Exception) {
+        android.util.Log.e("HeliumPaywallSdk", "Failed to get diagnostic info", e)
+        null
+      }
+    }
+
     Function("setThirdPartyAnalyticsAnonymousId") { anonymousId: String? ->
       Helium.identity.thirdPartyAnalyticsAnonymousId = anonymousId
     }

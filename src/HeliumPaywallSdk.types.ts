@@ -311,6 +311,38 @@ export interface PaywallInfo {
 }
 
 // Event handler types for per-presentation event handling
+/**
+ * Snapshot of the identifiers and configuration state Helium support uses to find a user.
+ * Contains account and payment provider identifiers, so only share it in private support channels.
+ */
+export interface HeliumDiagnosticInfo {
+  userId?: string;
+  heliumPersistentId: string;
+  heliumSessionId: string;
+  heliumInitializeId: string;
+  appAccountToken: string;
+  revenueCatAppUserId?: string;
+  thirdPartyAnalyticsAnonymousId?: string;
+  paddleCustomerId?: string;
+  stripeCustomerId?: string;
+  organizationId?: string;
+  fetchedConfigId?: string;
+  configStatus: string;
+  configGeneratedAt?: string;
+  /** Native SDK name. */
+  sdk: string;
+  sdkVersion: string;
+  wrapperSdk?: string;
+  wrapperSdkVersion?: string;
+  appBundleId: string;
+  appVersion: string;
+  appBuild: string;
+  environment: string;
+  generatedAt: string;
+  /** Plain text version of the snapshot, ready to attach to a support request. */
+  report: string;
+}
+
 export interface PaywallEventHandlers {
   onOpen?: (event: PaywallOpenEvent) => void;
   onClose?: (event: PaywallCloseEvent) => void;

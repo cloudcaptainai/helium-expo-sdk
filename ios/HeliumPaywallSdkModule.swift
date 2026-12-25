@@ -416,6 +416,16 @@ public class HeliumPaywallSdkModule: Module {
       return Helium.shared.handleURL(url)?.rawValue
     }
 
+    Function("getDiagnosticInfo") { () -> [String: Any]? in
+      let info = Helium.shared.getDiagnosticInfo()
+      guard let jsonData = try? JSONEncoder().encode(info),
+          var dictionary = try? JSONSerialization.jsonObject(with: jsonData, options: []) as? [String: Any] else {
+        return nil
+      }
+      dictionary["report"] = info.report
+      return dictionary
+    }
+
     Function("getExperimentInfoForTrigger") { (trigger: String) -> [String: Any] in
       guard let experimentInfo = Helium.experiments.infoForTrigger(trigger) else {
         return ["getExperimentInfoErrorMsg": "No experiment info found for trigger: \(trigger)"]

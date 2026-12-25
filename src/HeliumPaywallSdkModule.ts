@@ -3,6 +3,7 @@ import { NativeModule, requireNativeModule } from "expo";
 import { ExperimentInfo } from "./HeliumExperimentInfo.types";
 import {
   DelegateActionEvent,
+  HeliumDiagnosticInfo,
   HeliumDownloadStatus,
   HeliumLightDarkMode,
   HeliumLogEvent,
@@ -116,6 +117,8 @@ declare class HeliumPaywallSdkModule extends NativeModule<HeliumPaywallSdkModule
   ): void;
 
   disableRestoreFailedDialog(): void;
+
+  getDiagnosticInfo(): { [K in keyof HeliumDiagnosticInfo]: HeliumDiagnosticInfo[K] | null } | null;
 
   getExperimentInfoForTrigger(trigger: string): ExperimentInfoResult;
 
