@@ -2,6 +2,7 @@ import {
   DelegateActionEvent,
   HeliumCheckoutRedirectType,
   HeliumConfig,
+  HeliumDiagnosticInfo,
   HeliumLogEvent,
   HeliumPaywallEvent,
   HeliumTransactionStatus,
@@ -1025,6 +1026,25 @@ export const resetPaddleEntitlements = (): void => {
     HeliumPaywallSdkModule.resetPaddleEntitlements();
   } catch (e) {
     console.error('[Helium] resetPaddleEntitlements error', e);
+  }
+};
+
+/**
+ * Returns the currently available identifiers and configuration state, plus a plain text
+ * `report` to attach to a support request. Can be called before `initialize()`, with less
+ * information available.
+ *
+ * The result contains account and payment provider identifiers, so only share it in private
+ * support channels.
+ *
+ * @returns The diagnostic snapshot, or `undefined` if it could not be read.
+ */
+export const getDiagnosticInfo = (): HeliumDiagnosticInfo | undefined => {
+  try {
+    return HeliumPaywallSdkModule.getDiagnosticInfo() ?? undefined;
+  } catch (e) {
+    console.error('[Helium] getDiagnosticInfo error', e);
+    return undefined;
   }
 };
 

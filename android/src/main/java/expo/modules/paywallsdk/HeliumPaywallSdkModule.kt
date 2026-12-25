@@ -513,6 +513,18 @@ class HeliumPaywallSdkModule : Module() {
       Helium.identity.userId
     }
 
+    Function("getDiagnosticInfo") { ->
+      try {
+        val info = Helium.getDiagnosticInfo()
+        // Field names are kept in release builds by consumer-rules.pro.
+        val fields = gson.fromJson(gson.toJsonTree(info), Map::class.java)
+        fields + ("report" to info.report)
+      } catch (e: Exception) {
+        android.util.Log.e("HeliumPaywallSdk", "Failed to get diagnostic info", e)
+        null
+      }
+    }
+
     Function("setThirdPartyAnalyticsAnonymousId") { anonymousId: String? ->
       Helium.identity.thirdPartyAnalyticsAnonymousId = anonymousId
     }
