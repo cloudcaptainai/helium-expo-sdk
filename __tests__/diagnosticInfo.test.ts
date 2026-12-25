@@ -18,10 +18,11 @@ const nativeGet = HeliumPaywallSdkModule.getDiagnosticInfo as jest.Mock;
 describe('getDiagnosticInfo', () => {
   afterEach(() => jest.restoreAllMocks());
 
-  it('returns the native snapshot without unset values', () => {
-    nativeGet.mockReturnValue({ userId: null, heliumSessionId: '', report: 'report' });
+  it('passes through every native field', () => {
+    const snapshot = { heliumSessionId: 'session', someNewField: 'value', report: 'report' };
+    nativeGet.mockReturnValue(snapshot);
 
-    expect(getDiagnosticInfo()).toStrictEqual({ heliumSessionId: '', report: 'report' });
+    expect(getDiagnosticInfo()).toStrictEqual(snapshot);
   });
 
   it('returns undefined when native has no snapshot', () => {

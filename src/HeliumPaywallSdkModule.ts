@@ -118,7 +118,7 @@ declare class HeliumPaywallSdkModule extends NativeModule<HeliumPaywallSdkModule
 
   disableRestoreFailedDialog(): void;
 
-  getDiagnosticInfo(): { [K in keyof HeliumDiagnosticInfo]: HeliumDiagnosticInfo[K] | null } | null;
+  getDiagnosticInfo(): HeliumDiagnosticInfo | null;
 
   getExperimentInfoForTrigger(trigger: string): ExperimentInfoResult;
 

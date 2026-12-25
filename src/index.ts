@@ -1041,14 +1041,7 @@ export const resetPaddleEntitlements = (): void => {
  */
 export const getDiagnosticInfo = (): HeliumDiagnosticInfo | undefined => {
   try {
-    const result = HeliumPaywallSdkModule.getDiagnosticInfo();
-    if (!result) {
-      return undefined;
-    }
-    // Android sends unset values as null, iOS omits them.
-    return Object.fromEntries(
-      Object.entries(result).filter(([, value]) => value != null),
-    ) as unknown as HeliumDiagnosticInfo;
+    return HeliumPaywallSdkModule.getDiagnosticInfo() ?? undefined;
   } catch (e) {
     console.error('[Helium] getDiagnosticInfo error', e);
     return undefined;
